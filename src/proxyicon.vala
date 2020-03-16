@@ -10,6 +10,15 @@ class ProxyIcon : Object {
 		set_icon();
 
 		icon.activate.connect(() => this.service.activate(0, 0)); // TODO: consider smarter coordinate hints
+		icon.button_press_event.connect(on_button_press);
+	}
+
+	bool on_button_press(Gdk.EventButton event) {
+		if (event.button == 3) {
+			service.context_menu((int)event.x_root, (int)event.y_root);
+			return true;
+		}
+		return false;
 	}
 
 	void set_icon() {

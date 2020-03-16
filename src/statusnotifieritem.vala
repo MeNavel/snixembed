@@ -12,6 +12,7 @@ interface StatusNotifierItem : Object {
 
 	// Methods
 	public abstract void activate(int x, int y);
+	public abstract void context_menu(int x, int y);
 
 	// Signals
 	public abstract signal void new_icon();
