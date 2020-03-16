@@ -6,6 +6,13 @@ struct IconPixmap {
 
 [DBus (name = "org.kde.StatusNotifierItem")]
 interface StatusNotifierItem : Object {
+	// Properties
 	public abstract string title { owned get; }
 	public abstract IconPixmap[] icon_pixmap { owned get; }
+
+	// Methods
+	public abstract void activate(int x, int y);
+
+	// Signals
+	public abstract signal void new_icon();
 }

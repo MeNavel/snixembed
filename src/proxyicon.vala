@@ -5,10 +5,18 @@ class ProxyIcon : Object {
 	public ProxyIcon(string service) throws IOError {
 		this.service = Bus.get_proxy_sync(BusType.SESSION, service, "/StatusNotifierItem");
 		icon = new Gtk.StatusIcon();
-		set_pixmap(this.service.icon_pixmap);
+
+		this.service.new_icon.connect(set_icon);
+		set_icon();
+
+		icon.activate.connect(() => this.service.activate(0, 0)); // TODO: consider smarter coordinate hints
 	}
 
-	void set_pixmap(IconPixmap[] pixmaps) {
+	void set_icon() {
+		set_icon_pixmap(service.icon_pixmap);
+	}
+
+	void set_icon_pixmap(IconPixmap[] pixmaps) {
 		var pixmap = pixmaps[0]; // TODO: choose the best one
 
 		// Convert from ARGB to RGBA
