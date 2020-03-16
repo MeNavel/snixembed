@@ -2,7 +2,13 @@
 public class StatusNotifierWatcher : Object {
 	// Methods
 	public void register_status_notifier_item(string service) {
-		status_notifier_item_registered(service);
+		watchers[service] = Bus.watch_name(BusType.SESSION, service, BusNameWatcherFlags.NONE,
+				(conn, item, owner) => status_notifier_item_registered(item),
+				(conn, item) => {
+					Bus.unwatch_name(watchers[service]);
+					watchers.remove(service);
+					status_notifier_item_unregistered(item);
+				});
 	}
 
 	public void register_status_notifier_host(string service) {
@@ -20,4 +26,10 @@ public class StatusNotifierWatcher : Object {
 	public signal bool status_notifier_item_registered(string service);
 	public signal bool status_notifier_item_unregistered(string service);
 	public signal bool status_notifier_host_registered();
+
+	// Internal
+	HashTable<string, uint> watchers;
+	construct {
+		watchers = new HashTable<string, uint>(str_hash, str_equal);
+	}
 }

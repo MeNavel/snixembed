@@ -17,11 +17,6 @@ class ProxyServer : Object {
 	}
 
 	bool on_item_registered(string service) {
-		Bus.watch_name(BusType.SESSION, service, BusNameWatcherFlags.NONE, on_item_appeared, on_item_vanished);
-		return true;
-	}
-
-	void on_item_appeared(DBusConnection conn, string service, string name_owner) {
 		stdout.printf("%s appeared\n", service);
 		try {
 			var icon = new ProxyIcon(service);
@@ -29,17 +24,20 @@ class ProxyServer : Object {
 		} catch (IOError e) {
 			stderr.printf("error: %s\n", e.message);
 		}
+		return true;
 	}
 
-	void on_item_vanished(DBusConnection conn, string service) {
+	bool on_item_unregistered(string service) {
 		stdout.printf("%s vanished\n", service);
 		icons.remove(service);
+		return true;
 	}
 
 	void on_bus_acquired_watcher(DBusConnection conn) {
 		try {
 			watcher = new StatusNotifierWatcher();
 			watcher.status_notifier_item_registered.connect(on_item_registered);
+			watcher.status_notifier_item_unregistered.connect(on_item_unregistered);
 			conn.register_object("/StatusNotifierWatcher", watcher);
 		} catch (IOError e) {
 			stderr.printf("could not register watcher service\n");
