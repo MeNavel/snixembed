@@ -11,8 +11,8 @@ class ProxyServer : Object {
 		Bus.own_name(BusType.SESSION, "org.kde.StatusNotifierWatcher",
 				BusNameOwnerFlags.NONE, on_bus_acquired_watcher, () => { },
 				() => {
-					stderr.printf("could not acquire watcher name\n");
-					Posix.exit(1);
+					stderr.printf("error: could not acquire watcher name\n");
+					Process.exit(1);
 				});
 	}
 

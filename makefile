@@ -1,4 +1,4 @@
-PKG = gtk+-3.0 gio-2.0 posix
+PKG = gtk+-3.0 gio-2.0
 SRC = src/*.vala
 
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
