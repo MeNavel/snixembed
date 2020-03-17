@@ -4,7 +4,7 @@ SRC = src/*.vala
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
 
 snixembed: $(SRC)
-	valac -o snixembed $(PKG) $(SRC)
+	valac -o snixembed $(VFLAGS) $(PKG) $(SRC)
 
 doc: $(SRC)
 	valadoc --force -o doc --internal --private --package-name snixembed $(SRC) $(PKG)
