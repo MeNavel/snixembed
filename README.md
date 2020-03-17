@@ -25,16 +25,11 @@ for the forked service to be ready before exiting).
   do not fall back to XEmbed specification, and the tray icons are broken.
   As I have not been able to find a decent specification for this standard,
   there is no real work going on in fixing this. The relevant error:
-
-	g_bus_watch_name: assertion 'g_dbus_is_name (name)' failed
+  `g_bus_watch_name: assertion 'g_dbus_is_name (name)' failed`
 
 - some apps probe for StatusNotifierItem support not by checking for the D-Bus
   service but by checking environment variables. Exporting
-
-	XDG_CURRENT_DESKTOP=KDE
-	KDE_SESSION_CURRENT=5
-
-  does the trick in some cases.
+  `XDG_CURRENT_DESKTOP=KDE` and `KDE_SESSION_CURRENT=5` seems to do the trick.
 
 # Issue tracker
 Issues are tracked on sourcehut: [~steef/snixembed](https://todo.sr.ht/~steef/snixembed).
