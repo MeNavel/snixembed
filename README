@@ -1,1 +1,11 @@
 snixembed - proxy StatusNotifierItems as XEmbedded systemtray-spec icons (WIP)
+
+Currently supported:
+- pixmap icons
+- activation on left mouse button
+- context menu on right mouse button
+
+Usage:
+Start snixembed using snixembed --fork to avoid race conditions when
+immediately spawning StatusNotifierItem apps. This makes sure the relevant
+D-Bus services are started before exiting.
