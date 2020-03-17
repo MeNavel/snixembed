@@ -3,7 +3,7 @@ class ProxyIcon : Object {
 	internal Gtk.StatusIcon icon;
 
 	public ProxyIcon(string service) throws IOError {
-		this.service = Bus.get_proxy_sync(BusType.SESSION, service, "/StatusNotifierItem");
+		this.service = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT);
 		icon = new Gtk.StatusIcon();
 
 		this.service.new_icon.connect(set_icon);

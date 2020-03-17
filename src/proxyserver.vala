@@ -8,7 +8,7 @@ class ProxyServer : Object {
 
 	public void start() {
 		// Register watcher
-		Bus.own_name(BusType.SESSION, "org.kde.StatusNotifierWatcher",
+		Bus.own_name(BusType.SESSION, StatusNotifierWatcher.NAME,
 				BusNameOwnerFlags.NONE, on_bus_acquired_watcher, () => { },
 				() => {
 					stderr.printf("error: could not acquire watcher name\n");
@@ -38,7 +38,7 @@ class ProxyServer : Object {
 			watcher = new StatusNotifierWatcher();
 			watcher.status_notifier_item_registered.connect(on_item_registered);
 			watcher.status_notifier_item_unregistered.connect(on_item_unregistered);
-			conn.register_object("/StatusNotifierWatcher", watcher);
+			conn.register_object(StatusNotifierWatcher.OBJECT, watcher);
 			watcher.status_notifier_host_registered();
 		} catch (IOError e) {
 			stderr.printf("could not register watcher service\n");

@@ -1,6 +1,7 @@
 [DBus (name = "org.kde.StatusNotifierWatcher")]
 public class StatusNotifierWatcher : Object {
-	internal const string NAME = "org.kde.StatusNotifierWatcher";
+	public const string NAME = "org.kde.StatusNotifierWatcher";
+	public const string OBJECT = "/StatusNotifierWatcher";
 
 	// Methods
 	public void register_status_notifier_item(string service) {
