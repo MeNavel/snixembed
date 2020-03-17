@@ -18,6 +18,10 @@ int fork_self(string[] argv) {
 }
 
 int main(string[] args) {
+	if ("-v" in args || "--version" in args) {
+		stdout.printf("version: %s\n", VERSION);
+		return 0;
+	}
 	if ("--fork" in args) {
 		string[] argv = args; // Copy since we're not allowed to mutate args
 		return fork_self(argv);

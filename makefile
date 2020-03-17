@@ -1,13 +1,16 @@
 PKG = gtk+-3.0 gio-2.0
-SRC = src/*.vala
+SRC = src/*.vala version.vala
 
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
 
 snixembed: $(SRC)
 	valac -o snixembed $(VFLAGS) $(PKG) $(SRC)
 
+version.vala: .git/HEAD .git/index
+	echo "const string VERSION = \"$(shell git describe --always --tags --dirty)\";" > $@
+
 doc: $(SRC)
 	valadoc --force -o doc --internal --private --package-name snixembed $(SRC) $(PKG)
 
 clean:
-	rm -rf src/*.c snixembed doc
+	rm -rf src/*.c version.vala snixembed doc
