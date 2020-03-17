@@ -9,3 +9,8 @@ Usage:
 Start snixembed using snixembed --fork to avoid race conditions when
 immediately spawning StatusNotifierItem apps. This makes sure the relevant
 D-Bus services are started before exiting.
+
+Known issues:
+- electron apps probe for StatusNotifierItem support not by checking for the
+  D-Bus service but by checking environment variables. Globally exporting
+  XDG_CURRENT_DESKTOP=KDE and KDE_SESSION_CURRENT=5 seems to do the trick.
