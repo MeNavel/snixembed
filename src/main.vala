@@ -7,7 +7,9 @@ int fork_self(string[] argv) {
 	}
 
 	Pid pid;
-	Process.spawn_async(null, argv, null, SpawnFlags.CHILD_INHERITS_STDIN, null, out pid);
+	Process.spawn_async(null, argv, null,
+			SpawnFlags.CHILD_INHERITS_STDIN | SpawnFlags.SEARCH_PATH,
+			null, out pid);
 	ChildWatch.add(pid, (pid, status) => {
 				Process.close_pid(pid);
 				Process.exit(status);
