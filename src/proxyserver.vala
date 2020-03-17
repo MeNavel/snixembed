@@ -39,6 +39,7 @@ class ProxyServer : Object {
 			watcher.status_notifier_item_registered.connect(on_item_registered);
 			watcher.status_notifier_item_unregistered.connect(on_item_unregistered);
 			conn.register_object("/StatusNotifierWatcher", watcher);
+			watcher.status_notifier_host_registered();
 		} catch (IOError e) {
 			stderr.printf("could not register watcher service\n");
 		}
