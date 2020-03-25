@@ -11,13 +11,29 @@ Currently supported:
 
 - pixmap icons (it will crash when no pixmaps are supplied)
 - activation on left mouse button
-- context menu on right mouse button
+- context menu on right mouse button (Menu dbusmenu or ContextMenu)
 
 This is enough for electron apps like Riot and Signal.
 
 ## Usage
 For autostarting, use `snixembed --fork` to avoid race conditions (it will wait
 for the forked service to be ready before exiting).
+
+## Building and installing
+### Dependencies
+- make (make)
+- vala (make)
+- gtk+-3.0, gio-2.0, glib-2.0
+- libdbusmenu-gtk3-0.4, libdbusmenu-glib-0.4 (the most recent version)
+
+These should be packaged in most major distributions.
+
+### Building
+Simply run `make` to build and if desired `make install` to install, by default
+to `/usr/bin/snixembed`.
+
+### Packages
+There is an AUR package available [here](https://aur.archlinux.org/packages/snixembed-git).
 
 ## Known issues
 - ayatana/libappindicator seem to think their standard is supported when they

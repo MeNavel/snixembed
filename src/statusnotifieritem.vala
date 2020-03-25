@@ -11,6 +11,7 @@ interface StatusNotifierItem : Object {
 	// Properties
 	public abstract string title { owned get; }
 	public abstract IconPixmap[] icon_pixmap { owned get; }
+	public abstract ObjectPath menu { owned get; }
 
 	// Methods
 	public abstract void activate(int x, int y);

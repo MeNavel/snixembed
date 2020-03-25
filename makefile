@@ -1,10 +1,13 @@
-PKG = gtk+-3.0 gio-2.0
+PKG = gtk+-3.0 gio-2.0 Dbusmenu-0.4 DbusmenuGtk3-0.4
+CPKG = dbusmenu-gtk3-0.4
 SRC = src/*.vala version.vala
 
 PREFIX ?= /usr
 BINDIR ?= /bin
 
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
+CFLAGS := $(CFLAGS) $(shell pkg-config --cflags --libs $(CPKG))
+VFLAGS := $(foreach flag, $(CFLAGS), -X $(flag)) $(VFLAGS)
 
 snixembed: $(SRC)
 	valac -o $@ $(VFLAGS) $(PKG) $(SRC)

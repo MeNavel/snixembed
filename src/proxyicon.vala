@@ -1,28 +1,39 @@
 class ProxyIcon : Object {
-	StatusNotifierItem service;
-	internal Gtk.StatusIcon icon;
+	StatusNotifierItem item;
+	Gtk.StatusIcon icon;
+	DbusmenuGtk.Menu menu;
 
 	public ProxyIcon(string service) throws IOError {
-		this.service = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT);
+		item = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT);
 		icon = new Gtk.StatusIcon();
 
-		this.service.new_icon.connect(set_icon);
+		item.new_icon.connect(set_icon);
 		set_icon();
 
-		icon.activate.connect(() => this.service.activate(0, 0)); // TODO: consider smarter coordinate hints
+		if (item.menu != null) {
+			stdout.printf("%s set menu: %s\n", service, item.menu);
+			menu = new DbusmenuGtk.Menu(service, item.menu);
+		}
+
+		icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
 		icon.button_press_event.connect(on_button_press);
 	}
 
 	bool on_button_press(Gdk.EventButton event) {
 		if (event.button == 3) {
-			service.context_menu((int)event.x_root, (int)event.y_root);
+			if (menu != null) {
+				menu.popup_at_pointer(event);
+				return true;
+			}
+
+			item.context_menu((int)event.x_root, (int)event.y_root);
 			return true;
 		}
 		return false;
 	}
 
 	void set_icon() {
-		set_icon_pixmap(service.icon_pixmap);
+		set_icon_pixmap(item.icon_pixmap);
 	}
 
 	void set_icon_pixmap(IconPixmap[] pixmaps) {
