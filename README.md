@@ -21,6 +21,7 @@ for the forked service to be ready before exiting).
 
 ## Building and installing
 ### Dependencies
+- git  (make)
 - make (make)
 - vala (make)
 - gtk+-3.0, gio-2.0, glib-2.0
