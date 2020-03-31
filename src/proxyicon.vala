@@ -4,7 +4,7 @@ class ProxyIcon : Object {
 	DbusmenuGtk.Menu menu;
 
 	public ProxyIcon(string service) throws IOError {
-		item = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT);
+		item = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT, DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
 		icon = new Gtk.StatusIcon();
 
 		item.new_icon.connect(set_icon);
