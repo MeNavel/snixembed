@@ -12,8 +12,11 @@ Currently supported:
 - pixmap icons (it will crash when no pixmaps are supplied)
 - activation on left mouse button
 - context menu on right mouse button (Menu dbusmenu or ContextMenu)
+- tooltips (on hover, all markup except hyperlinks)
 
-This is enough for electron apps like Riot and Signal.
+This is enough for electron apps like Riot and Signal, and also for most Qt
+apps as the list above includes all functionality QSystemTrayIcon permits,
+except for stock icons.
 
 ## Usage
 For autostarting, use `snixembed --fork` to avoid race conditions (it will wait

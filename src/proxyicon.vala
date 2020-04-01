@@ -10,6 +10,9 @@ class ProxyIcon : Object {
 		item.new_icon.connect(set_icon);
 		set_icon();
 
+		item.new_tool_tip.connect(set_tooltip);
+		set_tooltip();
+
 		if (item.menu != null) {
 			stdout.printf("%s set menu: %s\n", service, item.menu);
 			menu = new DbusmenuGtk.Menu(service, item.menu);
@@ -50,5 +53,14 @@ class ProxyIcon : Object {
 
 		var pixbuf = new Gdk.Pixbuf.from_data(pixmap.data, Gdk.Colorspace.RGB, true, 8, pixmap.width, pixmap.height, pixmap.width * 4);
 		icon.set_from_pixbuf(pixbuf);
+	}
+
+	void set_tooltip() {
+		var tooltip = item.tool_tip;
+		string text = tooltip.title;
+		if (tooltip.text != "") {
+			text += @"\n$(tooltip.text)";
+		}
+		icon.set_tooltip_markup(item.tool_tip.title);
 	}
 }
