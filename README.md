@@ -9,14 +9,17 @@ proxy this new specification to the old one.
 ## Status
 Currently supported:
 
-- pixmap icons (it will crash when no pixmaps are supplied)
+- icons¹ (by pixmap and by freedesktop name)
 - activation on left mouse button
 - context menu on right mouse button (Menu dbusmenu or ContextMenu)
 - tooltips (on hover, all markup except hyperlinks)
 
 This is enough for electron apps like Riot and Signal, and also for most Qt
-apps as the list above includes all functionality QSystemTrayIcon permits,
-except for stock icons.
+apps as the list above includes all functionality QSystemTrayIcon permits.
+Please see the known issues and issue tracker if an app doesn't work properly.
+
+¹: so-called AttentionIcons and OverlayIcons are not supported, but I have yet
+to encounter software that uses this part of the spec. Qt does not support it.
 
 ## Usage
 For autostarting, use `snixembed --fork` to avoid race conditions (it will wait
