@@ -37,7 +37,7 @@ class ProxyIcon : Object {
 
 	void set_icon() {
 		var name = item.icon_name;
-		if (Gtk.IconTheme.get_default().has_icon(name)) {
+		if (name != null && Gtk.IconTheme.get_default().has_icon(name)) {
 			set_icon_name(name);
 			return;
 		}
