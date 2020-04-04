@@ -58,6 +58,16 @@ There is an AUR package available [here](https://aur.archlinux.org/packages/snix
   on other services on the session bus for functionality. Examples that have
   been tested to work are discord and skypeforlinux.
 
+  Alternatively, one could also choose to run snixembed on a separate session
+  bus, and let all SNI-only apps run on that session bus too by running
+  `dbus-daemon --session --print-address` and then setting the environment
+  variable `DBUS_SESSION_BUS_ADDRESS` to the address printed by dbus-daemon
+  for all applications that have to communicate with snixembed. This will
+  isolate snixembed and those applications from the rest of the D-Bus world.
+  As the author does not really use any non-SNI applcations, this is not well
+  tested or supported, but I'm happy to assist anyone going this route or look
+  into contributions that make this easier.
+
 - some apps probe for StatusNotifierItem support not by checking for the D-Bus
   service but by checking environment variables. Exporting
   `XDG_CURRENT_DESKTOP=KDE` and `KDE_SESSION_CURRENT=5` seems to do the trick.
