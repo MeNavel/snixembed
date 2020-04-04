@@ -42,13 +42,21 @@ to `/usr/bin/snixembed`.
 ### Packages
 There is an AUR package available [here](https://aur.archlinux.org/packages/snixembed-git).
 
-## Known issues
+## Known issues and workarounds
 - ayatana/libappindicator seem to think their standard is supported when they
   see the service, and then start talking appindicator to it. Therefore they
   do not fall back to XEmbed specification, and the tray icons are broken.
-  As I have not been able to find a decent specification for this standard,
-  there is no real work going on in fixing this. The relevant error:
-  `g_bus_watch_name: assertion 'g_dbus_is_name (name)' failed`
+  snixembed error: `g_bus_watch_name: assertion 'g_dbus_is_name (name)' failed`
+
+  As a workaround, you may start such applications with their own D-Bus
+  session bus. They will be unable to communicate through D-Bus with the
+  outside world, and therefore they won't find snixembed and fall back to the
+  XEmbed tray icon. To do this, execute application like this:
+  `dbus-launch --exit-with-session <application>`.
+
+  As already mentioned, this will only work for apps that don't heavily rely
+  on other services on the session bus for functionality. Examples that have
+  been tested to work are discord and skypeforlinux.
 
 - some apps probe for StatusNotifierItem support not by checking for the D-Bus
   service but by checking environment variables. Exporting
