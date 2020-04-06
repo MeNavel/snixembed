@@ -39,7 +39,7 @@ class ProxyIcon : Object {
 	void set_icon() {
 		var name = item.icon_name;
 		if (name != null) {
-			var theme = Gtk.IconTheme.get_default();
+			var theme = Gtk.IconTheme.get_for_screen(icon.screen);
 			var path = item.icon_theme_path;
 			if (path != null) {
 				string[] paths;
@@ -48,6 +48,7 @@ class ProxyIcon : Object {
 					theme.append_search_path(path);
 				}
 			}
+			theme.rescan_if_needed();
 
 			set_icon_name(name);
 			if (theme.has_icon(name)) {
