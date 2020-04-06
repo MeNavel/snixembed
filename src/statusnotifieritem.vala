@@ -22,6 +22,9 @@ interface StatusNotifierItem : Object {
 	public abstract ToolTip tool_tip { owned get; }
 	public abstract ObjectPath menu { owned get; }
 
+	// AppIndicator TODO: split in separate interface
+	public abstract string icon_theme_path { owned get; }
+
 	// Methods
 	public abstract void activate(int x, int y);
 	public abstract void context_menu(int x, int y);

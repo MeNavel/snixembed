@@ -16,11 +16,19 @@ class ProxyServer : Object {
 				});
 	}
 
-	bool on_item_registered(string service) {
+	bool on_item_registered(string service, BusName sender) {
 		stdout.printf("%s appeared\n", service);
+		var name = service;
+		var object = StatusNotifierItem.OBJECT;
+		if (!DBus.is_name(service)) {
+			stdout.printf("%s is not a service name, falling back to appindicator on %s\n", service, sender);
+			name = sender;
+			object = service;
+		}
+
 		try {
-			var icon = new ProxyIcon(service);
-			icons.insert(service, icon);
+			var icon = new ProxyIcon(name, object);
+			icons.insert(name, icon);
 		} catch (IOError e) {
 			stderr.printf("error: %s\n", e.message);
 		}

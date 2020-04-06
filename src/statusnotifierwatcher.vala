@@ -4,12 +4,18 @@ public class StatusNotifierWatcher : Object {
 	public const string OBJECT = "/StatusNotifierWatcher";
 
 	// Methods
-	public void register_status_notifier_item(string service) {
-		watchers[service] = Bus.watch_name(BusType.SESSION, service, BusNameWatcherFlags.NONE,
-				(conn, item, owner) => status_notifier_item_registered(item),
+	public void register_status_notifier_item(string service, BusName sender) {
+		var name = service;
+		if (!DBus.is_name(service)) {
+			// appindicator fallback
+			name = sender;
+		}
+
+		watchers[name] = Bus.watch_name(BusType.SESSION, name, BusNameWatcherFlags.NONE,
+				(conn, item, owner) => status_notifier_item_registered(service, sender),
 				(conn, item) => {
-					Bus.unwatch_name(watchers[service]);
-					watchers.remove(service);
+					Bus.unwatch_name(watchers[name]);
+					watchers.remove(name);
 					status_notifier_item_unregistered(item);
 				});
 	}
@@ -26,7 +32,7 @@ public class StatusNotifierWatcher : Object {
 	public int protocol_version { get { return 0; } }
 
 	// Signals
-	public signal bool status_notifier_item_registered(string service);
+	internal signal bool status_notifier_item_registered(string service, BusName sender);
 	public signal bool status_notifier_item_unregistered(string service);
 	public signal bool status_notifier_host_registered();
 

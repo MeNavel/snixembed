@@ -13,6 +13,7 @@ Currently supported:
 - activation on left mouse button
 - context menu on right mouse button (Menu dbusmenu or ContextMenu)
 - tooltips (on hover, all markup except hyperlinks)
+- limited AppIndicator support as a fallback (see Known issues and workarounds)
 
 This is enough for electron apps like Riot and Signal, and also for most Qt
 apps as the list above includes all functionality QSystemTrayIcon permits.
@@ -45,8 +46,10 @@ There is an AUR package available [here](https://aur.archlinux.org/packages/snix
 ## Known issues and workarounds
 - ayatana/libappindicator seem to think their standard is supported when they
   see the service, and then start talking appindicator to it. Therefore they
-  do not fall back to XEmbed specification, and the tray icons are broken.
-  snixembed error: `g_bus_watch_name: assertion 'g_dbus_is_name (name)' failed`
+  do not fall back to XEmbed specification, and snixembed gets a load of
+  AppIndicator jargon thrown at it. Currently, snixembed can handle basic
+  AppIndicator functionality (icons and menus), and may support more in the
+  future. But not everything works. Feel free to report issues to the tracker.
 
   As a workaround, you may start such applications with their own D-Bus
   session bus. They will be unable to communicate through D-Bus with the

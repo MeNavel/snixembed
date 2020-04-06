@@ -3,8 +3,9 @@ class ProxyIcon : Object {
 	Gtk.StatusIcon icon;
 	DbusmenuGtk.Menu menu;
 
-	public ProxyIcon(string service) throws IOError {
-		item = Bus.get_proxy_sync(BusType.SESSION, service, StatusNotifierItem.OBJECT, DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
+	public ProxyIcon(string name, string object) throws IOError {
+		item = Bus.get_proxy_sync(BusType.SESSION, name, object, DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
+
 		icon = new Gtk.StatusIcon();
 
 		item.new_icon.connect(set_icon);
@@ -14,8 +15,8 @@ class ProxyIcon : Object {
 		set_tooltip();
 
 		if (item.menu != null) {
-			stdout.printf("%s set menu: %s\n", service, item.menu);
-			menu = new DbusmenuGtk.Menu(service, item.menu);
+			stdout.printf("%s set menu: %s\n", name, item.menu);
+			menu = new DbusmenuGtk.Menu(name, item.menu);
 		}
 
 		icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
@@ -37,12 +38,27 @@ class ProxyIcon : Object {
 
 	void set_icon() {
 		var name = item.icon_name;
-		if (name != null && Gtk.IconTheme.get_default().has_icon(name)) {
+		if (name != null) {
+			var theme = Gtk.IconTheme.get_default();
+			var path = item.icon_theme_path;
+			if (path != null) {
+				string[] paths;
+				theme.get_search_path(out paths);
+				if (!(path in paths)) {
+					theme.append_search_path(path);
+				}
+			}
+
 			set_icon_name(name);
-			return;
+			if (theme.has_icon(name)) {
+				return;
+			}
 		}
 
-		set_icon_pixmap(item.icon_pixmap);
+		var pixmaps = item.icon_pixmap;
+		if (pixmaps != null) {
+			set_icon_pixmap(pixmaps);
+		}
 	}
 
 	void set_icon_name(string name) {
@@ -67,10 +83,12 @@ class ProxyIcon : Object {
 
 	void set_tooltip() {
 		var tooltip = item.tool_tip;
-		string text = tooltip.title;
-		if (tooltip.text != "") {
-			text += @"\n$(tooltip.text)";
+		string title = tooltip.title;
+		string text = tooltip.text;
+
+		if (text != null && text != "") {
+			title += @"\n$(tooltip.text)";
 		}
-		icon.set_tooltip_markup(item.tool_tip.title);
+		icon.set_tooltip_markup(title);
 	}
 }
