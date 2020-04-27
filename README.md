@@ -1,10 +1,13 @@
-snixembed - proxy StatusNotifierItems as XEmbedded systemtray-spec icons (WIP)
+snixembed - proxy StatusNotifierItems as XEmbedded systemtray-spec icons
 
 electron has recently dropped support for the old XEmbed-based system tray
 protocol, while many status bars for simple X window managers still do no not
 support newer protocols like [StatusNotifierItem](https://freedesktop.org/wiki/Specifications/StatusNotifierItem/).
 This project is basically a dirty hack using deprecated GTK+ StatusIcons to
 proxy this new specification to the old one.
+
+While snixembed works fine with most setups, some bars and DEs provide their
+own optional SNI support, which should be preferred when available.
 
 ## Status
 Currently supported:
@@ -23,8 +26,17 @@ Please see the known issues and issue tracker if an app doesn't work properly.
 to encounter software that uses this part of the spec. Qt does not support it.
 
 ## Usage
-For autostarting, use `snixembed --fork` to avoid race conditions (it will wait
-for the forked service to be ready before exiting).
+Simply launch `snixembed` to start watching for icons.
+
+Some applications only present a tray icon if snixembed is available on start.
+For autostarting, use `snixembed --fork` before starting SNI applications to
+avoid race conditions. This will fork once the service is running. (e.g. in an
+`.xinitrc`, use `snixembed --fork` instead of `snixembed &` before tray apps)
+
+## Issues and support
+Issues are tracked on sourcehut: [~steef/snixembed](https://todo.sr.ht/~steef/snixembed).
+There's a Matrix room at [#snixembed:matrix.org](https://matrix.to/#/#snixembed:matrix.org)
+for discussion and support. Come say hi!
 
 ## Building and installing
 ### Dependencies
@@ -74,6 +86,3 @@ There is an AUR package available [here](https://aur.archlinux.org/packages/snix
 - some apps probe for StatusNotifierItem support not by checking for the D-Bus
   service but by checking environment variables. Exporting
   `XDG_CURRENT_DESKTOP=KDE` and `KDE_SESSION_CURRENT=5` seems to do the trick.
-
-# Issue tracker
-Issues are tracked on sourcehut: [~steef/snixembed](https://todo.sr.ht/~steef/snixembed).
