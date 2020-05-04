@@ -16,6 +16,7 @@ interface StatusNotifierItem : Object {
 	public const string OBJECT = "/StatusNotifierItem";
 
 	// Properties
+        public abstract string id { owned get; }
 	public abstract string title { owned get; }
 	public abstract string icon_name { owned get; }
 	public abstract IconPixmap[] icon_pixmap { owned get; }

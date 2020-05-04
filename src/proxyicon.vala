@@ -7,6 +7,7 @@ class ProxyIcon : Object {
 		item = Bus.get_proxy_sync(BusType.SESSION, name, object, DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
 
 		icon = new Gtk.StatusIcon();
+                icon.set_name(item.id);
 
 		item.new_icon.connect(set_icon);
 		set_icon();
