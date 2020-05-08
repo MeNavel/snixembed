@@ -11,6 +11,11 @@ public class StatusNotifierWatcher : Object {
 			name = sender;
 		}
 
+                if (watchers.contains(name)) {
+                    stdout.printf("warning: %s (%s) is already registered; ignoring registration\n", name, service);
+                    return;
+                }
+
 		watchers[name] = Bus.watch_name(BusType.SESSION, name, BusNameWatcherFlags.NONE,
 				(conn, item, owner) => status_notifier_item_registered(service, sender),
 				(conn, item) => {
