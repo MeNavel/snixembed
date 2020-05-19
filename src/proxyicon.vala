@@ -4,25 +4,33 @@ class ProxyIcon : Object {
 	DbusmenuGtk.Menu menu;
 
 	public ProxyIcon(string name, string object) throws IOError {
-		item = Bus.get_proxy_sync(BusType.SESSION, name, object, DBusProxyFlags.DO_NOT_LOAD_PROPERTIES);
-
-		icon = new Gtk.StatusIcon();
-                icon.set_name(item.id);
-
-		item.new_icon.connect(set_icon);
-		set_icon();
-
-		item.new_tool_tip.connect(set_tooltip);
-		set_tooltip();
-
-		if (item.menu != null) {
-			stdout.printf("%s set menu: %s\n", name, item.menu);
-			menu = new DbusmenuGtk.Menu(name, item.menu);
+			init.begin(name, object);
 		}
 
-		icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
-		icon.button_press_event.connect(on_button_press);
-	}
+		async void init(string name, string object) {
+			item = yield Bus.get_proxy(BusType.SESSION, name, object, DBusProxyFlags.NONE, null);
+			icon = new Gtk.StatusIcon();
+
+			item.changed.connect(property => {
+				switch(property) {
+				case "icon-name":
+				case "icon-pixmap": set_icon(); break;
+				case "tool-tip": set_tooltip(); break;
+				}
+			});
+
+			icon.set_name(item.id);
+			set_icon();
+			set_tooltip();
+
+			if (item.menu != null) {
+				stdout.printf("%s set menu: %s\n", name, item.menu);
+				menu = new DbusmenuGtk.Menu(name, item.menu);
+			}
+
+			icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
+			icon.button_press_event.connect(on_button_press);
+		}
 
 	bool on_button_press(Gdk.EventButton event) {
 		if (event.button == 3) {
