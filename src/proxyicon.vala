@@ -19,8 +19,8 @@ class ProxyIcon : Object {
             }
         });
 
-        icon.set_name(item.id);
         set_icon();
+        icon.set_name(item.id); // MUST be called after an icon is set due to Gdk internals
         set_tooltip();
 
         if (item.menu != null) {
