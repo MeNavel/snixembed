@@ -88,3 +88,6 @@ For Gentoo/Portage, [powerman made an ebuild](https://github.com/powerman/powerm
 - some apps probe for StatusNotifierItem support not by checking for the D-Bus
   service but by checking environment variables. Exporting
   `XDG_CURRENT_DESKTOP=KDE` and `KDE_SESSION_CURRENT=5` seems to do the trick.
+
+- `gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed`:
+  This error could mean that no XEmbed tray is present.
