@@ -12,8 +12,10 @@ VFLAGS := $(foreach flag, $(CFLAGS), -X $(flag)) $(VFLAGS)
 snixembed: $(SRC)
 	valac -o $@ $(VFLAGS) $(PKG) $(SRC)
 
-version.vala: .git/HEAD .git/index
+version.vala: # update version from git if possible
+ifneq (,$(wildcard ./.git/HEAD))
 	echo "const string VERSION = \"$(shell git describe --always --tags --dirty)\";" > $@
+endif
 
 doc: $(SRC)
 	valadoc --force -o $@ --internal --private --package-name snixembed $(SRC) $(PKG)
@@ -27,4 +29,4 @@ install: snixembed
 uninstall:
 	rm -f $(DESTDIR)$(PREFIX)$(BINDIR)/snixembed
 
-.PHONY: clean install uninstall
+.PHONY: clean install uninstall version.vala
