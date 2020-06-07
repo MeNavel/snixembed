@@ -57,6 +57,8 @@ There is an AUR package available [here](https://aur.archlinux.org/packages/snix
 
 For Gentoo/Portage, [powerman made an ebuild](https://github.com/powerman/powerman-overlay/tree/master/x11-misc/snixembed).
 
+For Void Linux, it is [packaged by projectmoon](https://github.com/void-linux/void-packages/tree/master/srcpkgs/snixembed).
+
 ## Known issues and workarounds
 - ayatana/libappindicator seem to think their standard is supported when they
   see the service, and then start talking appindicator to it. Therefore they
