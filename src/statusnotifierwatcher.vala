@@ -12,7 +12,7 @@ public class StatusNotifierWatcher : Object {
         }
 
         if (watchers.contains(name)) {
-            stdout.printf("warning: %s (%s) is already registered; ignoring registration\n", name, service);
+            stdout.printf("%s (%s) is already registered; ignoring registration\n", name, service);
             return;
         }
 
