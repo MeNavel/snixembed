@@ -76,6 +76,8 @@ class ProxyIcon : Object {
     }
 
     void set_icon_pixmap(IconPixmap[] pixmaps) {
+        if (pixmaps.length == 0) return;
+
         var pixmap = pixmaps[0]; // TODO: choose the best one
 
         // Convert from ARGB to RGBA
