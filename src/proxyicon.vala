@@ -13,11 +13,10 @@ class ProxyIcon : Object {
 
         item.changed.connect(property => {
             switch(property) {
-            case "icon-name":
-            case "icon-pixmap": set_icon(); break;
             case "tool-tip": set_tooltip(); break;
             }
         });
+        item.icon_changed.connect(set_icon);
 
         set_icon();
         icon.set_name(item.id); // MUST be called after an icon is set due to Gdk internals
