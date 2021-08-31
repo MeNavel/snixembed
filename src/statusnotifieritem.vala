@@ -45,7 +45,7 @@ interface StatusNotifierItem : Object {
         handle_new_icon();
     }
 
-    public virtual signal void icon_changed();
+    public signal void icon_changed();
 
     // Asynchronously update icon data and then emit icon_changed if necessary
     async void handle_new_icon() {
