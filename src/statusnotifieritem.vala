@@ -35,6 +35,7 @@ interface StatusNotifierItem : Object {
     // Methods
     public abstract void activate(int x, int y);
     public abstract void context_menu(int x, int y);
+    public abstract void scroll(int delta, string orientation);
 
     // Signals
     public virtual signal void new_title() {
