@@ -4,6 +4,7 @@ SRC = src/*.vala version.vala
 
 PREFIX ?= /usr
 BINDIR ?= /bin
+MANDIR ?= /share/man
 
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
 CFLAGS := $(CFLAGS) $(shell pkg-config --cflags --libs $(CPKG))
@@ -25,8 +26,10 @@ clean:
 
 install: snixembed
 	install -Dm755 snixembed $(DESTDIR)$(PREFIX)$(BINDIR)/snixembed
+	install -Dm644 snixembed.1 $(DESTDIR)$(PREFIX)$(MANDIR)/man1/snixembed.1
 
 uninstall:
-	rm -f $(DESTDIR)$(PREFIX)$(BINDIR)/snixembed
+	rm -f $(DESTDIR)$(PREFIX)$(BINDIR)/snixembed \
+		$(DESTDIR)$(PREFIX)$(MANDIR)/man1/snixembed.1
 
 .PHONY: clean install uninstall version.vala
