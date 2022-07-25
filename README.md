@@ -61,7 +61,9 @@ Simply run `make` to build and if desired `make install` to install, by default
 to `/usr/bin/snixembed`.
 
 ### Packages
-There is an AUR package available [here](https://aur.archlinux.org/packages/snixembed-git).
+There are AUR packages available:
+[stable](https://aur.archlinux.org/packages/snixembed)
+and [development](https://aur.archlinux.org/packages/snixembed-git).
 
 For Gentoo/Portage, [powerman made an ebuild](https://github.com/powerman/powerman-overlay/tree/master/x11-misc/snixembed).
 
