@@ -8,7 +8,7 @@ MANDIR ?= /share/man
 
 PKG := $(foreach pkg, $(PKG), --pkg $(pkg))
 CFLAGS := $(CFLAGS) $(shell pkg-config --cflags --libs $(CPKG))
-VFLAGS := $(foreach flag, $(CFLAGS), -X $(flag)) $(VFLAGS)
+VFLAGS := $(foreach flag, $(CFLAGS) $(LDFLAGS), -X $(flag)) $(VFLAGS)
 
 snixembed: $(SRC)
 	valac -o $@ $(VFLAGS) $(PKG) $(SRC)
