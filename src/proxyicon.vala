@@ -1,6 +1,9 @@
 class ProxyIcon : Object {
     StatusNotifierItem item;
     Gtk.StatusIcon icon;
+    // if pixmaps != null then we are in pixmap mode
+    // TODO: maybe replace with bool/enum if the proxy already caches pixmaps?
+    IconPixmap[] pixmaps = null;
     DbusmenuGtk.Menu menu;
 
     public ProxyIcon(string name, string object) throws IOError {
@@ -30,6 +33,7 @@ class ProxyIcon : Object {
         icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
         icon.button_press_event.connect(on_button_press);
         icon.scroll_event.connect(on_scroll);
+        icon.size_changed.connect(set_icon_pixmap);
     }
 
     bool on_button_press(Gdk.EventButton event) {
@@ -66,6 +70,8 @@ class ProxyIcon : Object {
 
     void set_icon() {
         var name = item.icon_name;
+        pixmaps = null;
+
         if (name != null && name != "") {
             /* Some apps wrongly set a filename for name, relying on this
              * undefined behavior. Since StatusIcon.set_from_file gives no
@@ -99,33 +105,68 @@ class ProxyIcon : Object {
             }
         }
 
-        var pixmaps = item.icon_pixmap;
-        if (pixmaps != null) {
-            set_icon_pixmap(pixmaps);
-        }
+        pixmaps = item.icon_pixmap;
+        set_icon_pixmap();
     }
 
     void set_icon_name(string name) {
         icon.set_from_icon_name(name);
     }
 
-    void set_icon_pixmap(IconPixmap[] pixmaps) {
-        if (pixmaps.length == 0) return;
+    IconPixmap? choose_best_pixmap() {
+        if (pixmaps == null || pixmaps.length == 0) return null;
+        if (icon.get_size() <= 0) return pixmaps[0];
 
-        var pixmap = pixmaps[0]; // TODO: choose the best one
+        var pixmap = pixmaps[0];
+        var target_height = icon.get_size();
+
+        // select the smallest pixmap >= target size, or else the largest
+        foreach (var newpm in pixmaps) {
+            if ( (pixmap.height < target_height && pixmap.height < newpm.height)
+                || (pixmap.height > newpm.height && newpm.height >= target_height) )
+            { pixmap = newpm; }
+        }
+        return pixmap;
+    }
+
+    Gdk.Pixbuf? pixbuf_from_data(IconPixmap? pixmap) {
+        if (pixmap == null || pixmap.width == 0 || pixmap.height == 0) return null;
+        uint8[] data = new uint8[ pixmap.width * pixmap.height * 4 ];
 
         // Convert from ARGB to RGBA
-        for (int i = 0; i < pixmap.width * pixmap.height * 4; i += 3) {
-            var alpha = pixmap.data[i];
-            pixmap.data[i] = pixmap.data[i + 1];
-            pixmap.data[i + 1] = pixmap.data[i + 2];
-            pixmap.data[i + 2] = pixmap.data[i + 3];
-            pixmap.data[i + 3] = alpha;
+        for (int i = 0; i < data.length; i += 3) {
+            data[i] = pixmap.data[i + 1];
+            data[i + 1] = pixmap.data[i + 2];
+            data[i + 2] = pixmap.data[i + 3];
+            data[i + 3] = pixmap.data[i]; // alpha
         }
 
-        var pixbuf = new Gdk.Pixbuf.from_data(pixmap.data, Gdk.Colorspace.RGB,
+        return new Gdk.Pixbuf.from_data(data, Gdk.Colorspace.RGB,
                 true, 8, pixmap.width, pixmap.height, pixmap.width * 4);
-        icon.set_from_pixbuf(pixbuf);
+    }
+
+    Gdk.Pixbuf? scale_pixbuf(Gdk.Pixbuf pixbuf) {
+        if (pixbuf == null || icon.get_size() <= 0) return pixbuf;
+        if (pixbuf.get_height() == 0 || pixbuf.get_width() == 0) return null;
+        if (pixbuf.get_height() == icon.get_size()) return pixbuf;
+
+        // read the image height and use it to calculate the width
+        var height = icon.get_size();
+        var width = pixbuf.get_width() * height / pixbuf.get_height();
+
+        return pixbuf.scale_simple(width, height, Gdk.InterpType.BILINEAR);
+    }
+
+    bool set_icon_pixmap() {
+        if (pixmaps == null) return false;
+        var pixmap = choose_best_pixmap();
+        var pixbuf = pixbuf_from_data(pixmap);
+        pixbuf = scale_pixbuf(pixbuf);
+        if (pixbuf != null) {
+            icon.set_from_pixbuf(pixbuf);
+            return true;
+        }
+        return false;
     }
 
     void set_tooltip() {
