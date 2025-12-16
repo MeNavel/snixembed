@@ -95,4 +95,7 @@ For Void Linux, it is [packaged by projectmoon](https://github.com/void-linux/vo
   `XDG_CURRENT_DESKTOP=KDE` and `KDE_SESSION_CURRENT=5` seems to do the trick.
 
 - `gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed`:
-  This error could mean that no XEmbed tray is present.
+  This error could mean that no XEmbed tray is present. Alternatively, GTK
+  could be using the Wayland backend, in which case tray icons are not created.
+  Force the x11 backend by setting the `GDK_BACKEND` environment variable to
+  `x11`, e.g. `GDK_BACKEND=x11 snixembed`.
