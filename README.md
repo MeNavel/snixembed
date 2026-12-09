@@ -1,5 +1,10 @@
 snixembed - proxy StatusNotifierItems as XEmbedded systemtray-spec icons
 
+> Fork note: this is a modified fork of the original
+> [snixembed](https://git.sr.ht/~steef/snixembed) by Steef Hegeman, kept at
+> [MeNavel/snixembed](https://github.com/MeNavel/snixembed). It adds local
+> warning and error-handling fixes. Upstream remains the original project.
+
 INFO: recent electron versions [supports XEmbed tray icons again for now](https://github.com/electron/electron/pull/23674).
 
 While many status bars for simple X window managers do not (yet) support
