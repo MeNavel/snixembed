@@ -4,7 +4,7 @@ public class StatusNotifierWatcher : Object {
     public const string OBJECT = "/StatusNotifierWatcher";
 
     // Methods
-    public void register_status_notifier_item(string service, BusName sender) {
+    public void register_status_notifier_item(string service, BusName sender) throws GLib.Error {
         var name = service;
         if (!DBus.is_name(service)) {
             // appindicator fallback
@@ -25,7 +25,7 @@ public class StatusNotifierWatcher : Object {
             });
     }
 
-    public void register_status_notifier_host(string service) {
+    public void register_status_notifier_host(string service) throws GLib.Error {
         // We probably don't have to anything here, as we just proxy
     }
 

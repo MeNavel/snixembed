@@ -33,17 +33,17 @@ interface StatusNotifierItem : Object {
     public abstract string icon_theme_path { owned get; }
 
     // Methods
-    public abstract void activate(int x, int y);
-    public abstract void context_menu(int x, int y);
-    public abstract void scroll(int delta, string orientation);
+    public abstract void activate(int x, int y) throws GLib.Error;
+    public abstract void context_menu(int x, int y) throws GLib.Error;
+    public abstract void scroll(int delta, string orientation) throws GLib.Error;
 
     // Signals
     public virtual signal void new_title() {
-        update_cache("Title", "title");
+        refresh_cache("Title", "title");
     }
 
     public virtual signal void new_icon() {
-        handle_new_icon();
+        handle_new_icon.begin();
     }
 
     public signal void icon_changed();
@@ -56,6 +56,8 @@ interface StatusNotifierItem : Object {
         AsyncReadyCallback handler = (obj, res) => {
             try {
                 if (update_cache.end(res)) changes++;
+            } catch (Error e) {
+                warning("%s", e.message);
             } finally {
                 if (++done == 3) handle_new_icon.callback();
             }
@@ -69,7 +71,19 @@ interface StatusNotifierItem : Object {
     }
 
     public virtual signal void new_tool_tip() {
-        update_cache("ToolTip", "tool-tip");
+        refresh_cache("ToolTip", "tool-tip");
+    }
+
+    // Fire-and-forget cache refresh, used from signal handlers where errors
+    // cannot propagate.
+    void refresh_cache(string property, string name) {
+        update_cache.begin(property, name, (obj, res) => {
+            try {
+                update_cache.end(res);
+            } catch (Error e) {
+                warning("%s", e.message);
+            }
+        });
     }
 
     // Internal cache updates and signalling
@@ -92,7 +106,7 @@ interface StatusNotifierItem : Object {
 
             if (v != me.get_cached_property(property)) {
                 me.set_cached_property(property, v);
-                (me as StatusNotifierItem).changed(name);
+                changed(name);
                 return true;
             }
         } catch (DBusError.UNKNOWN_PROPERTY e) {} catch (DBusError.INVALID_ARGS e) {}

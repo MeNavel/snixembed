@@ -11,7 +11,12 @@ class ProxyIcon : Object {
     }
 
     async void init(string name, string object) {
-        item = yield Bus.get_proxy(BusType.SESSION, name, object, DBusProxyFlags.NONE, null);
+        try {
+            item = yield Bus.get_proxy(BusType.SESSION, name, object, DBusProxyFlags.NONE, null);
+        } catch (IOError e) {
+            stderr.printf("error: cannot proxy %s: %s\n", name, e.message);
+            return;
+        }
         icon = new Gtk.StatusIcon();
 
         item.changed.connect(property => {
@@ -30,7 +35,13 @@ class ProxyIcon : Object {
             menu = new DbusmenuGtk.Menu(name, item.menu);
         }
 
-        icon.activate.connect(() => item.activate(0, 0)); // TODO: consider smarter coordinate hints
+        icon.activate.connect(() => {
+            try {
+                item.activate(0, 0); // TODO: consider smarter coordinate hints
+            } catch (Error e) {
+                warning("%s", e.message);
+            }
+        });
         icon.button_press_event.connect(on_button_press);
         icon.scroll_event.connect(on_scroll);
         icon.size_changed.connect(set_icon_pixmap);
@@ -43,27 +54,35 @@ class ProxyIcon : Object {
                 return true;
             }
 
-            item.context_menu((int)event.x_root, (int)event.y_root);
+            try {
+                item.context_menu((int)event.x_root, (int)event.y_root);
+            } catch (Error e) {
+                warning("%s", e.message);
+            }
             return true;
         }
         return false;
     }
 
     bool on_scroll(Gdk.EventScroll event) {
-        switch(event.direction) {
-            case Gdk.ScrollDirection.SMOOTH:
-                 // It seems that we can safely ignore this
-                 break;
-            case Gdk.ScrollDirection.DOWN:
-            case Gdk.ScrollDirection.UP:
-                 item.scroll((int)event.delta_y, "vertical");
-                 break;
-            case Gdk.ScrollDirection.LEFT:
-            case Gdk.ScrollDirection.RIGHT:
-                 item.scroll((int)event.delta_x, "horizontal");
-                 break;
-            default: stderr.printf("unsupported scrolling event\n");
-                 break;
+        try {
+            switch(event.direction) {
+                case Gdk.ScrollDirection.SMOOTH:
+                     // It seems that we can safely ignore this
+                     break;
+                case Gdk.ScrollDirection.DOWN:
+                case Gdk.ScrollDirection.UP:
+                     item.scroll((int)event.delta_y, "vertical");
+                     break;
+                case Gdk.ScrollDirection.LEFT:
+                case Gdk.ScrollDirection.RIGHT:
+                     item.scroll((int)event.delta_x, "horizontal");
+                     break;
+                default: stderr.printf("unsupported scrolling event\n");
+                     break;
+            }
+        } catch (Error e) {
+            warning("%s", e.message);
         }
         return true;
     }

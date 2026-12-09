@@ -7,9 +7,14 @@ int fork_self(string[] argv) {
     }
 
     Pid pid;
-    Process.spawn_async(null, argv, null,
-            SpawnFlags.CHILD_INHERITS_STDIN | SpawnFlags.SEARCH_PATH,
-            null, out pid);
+    try {
+        Process.spawn_async(null, argv, null,
+                SpawnFlags.CHILD_INHERITS_STDIN | SpawnFlags.SEARCH_PATH,
+                null, out pid);
+    } catch (SpawnError e) {
+        stderr.printf("error: failed to spawn: %s\n", e.message);
+        return 1;
+    }
     ChildWatch.add(pid, (pid, status) => {
         Process.close_pid(pid);
         Process.exit(status);
